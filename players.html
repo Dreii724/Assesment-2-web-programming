@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Players</title>
+    <link rel="stylesheet" href="NBA4k.css">
+</head>
+<body>
+
+<div class="nav">
+    <h1>Players</h1>
+    <a href="teams.html">Back to Teams</a>
+</div>
+
+<div class="container">
+
+    <!-- PLAYER LIST -->
+    <div id="players" class="teams"></div>
+
+    <!-- SIDE DESCRIPTION -->
+    <div id="info" class="infoBox">
+        <h2>Player Info</h2>
+        <p>Click a player to see details</p>
+    </div>
+
+</div>
+
+<script>
+const team = new URLSearchParams(window.location.search).get("team") || "lakers";
+
+const playersDiv = document.getElementById("players");
+
+let players = [];
+
+/* ================= LAKERS ================= */
+if (team === "lakers") {
+    players = [
+        {name:"Magic Johnson", rating:97, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/77142.png", desc:"Legendary PG and elite playmaker."},
+        {name:"Kobe Bryant", rating:98, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/977.png", desc:"5-time champion, Black Mamba."},
+        {name:"LeBron James", rating:97, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png", desc:"All-around superstar."},
+        {name:"Anthony Davis", rating:90, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/203076.png", desc:"Elite defender and scorer."},
+        {name:"Shaquille O'Neal", rating:96, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/406.png", desc:"Dominant center."}
+    ];
+}
+
+/* ================= BULLS ================= */
+if (team === "bulls") {
+    players = [
+        {name:"Derrick Rose", rating:93, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/201565.png", desc:"Youngest MVP ever."},
+        {name:"Michael Jordan", rating:99, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/893.png", desc:"GOAT with 6 championships."},
+        {name:"Scottie Pippen", rating:94, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/937.png", desc:"Elite defender and playmaker."},
+        {name:"Dennis Rodman", rating:90, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/23.png", desc:"Rebounding machine."},
+        {name:"Artis Gilmore", rating:88, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/76846.png", desc:"Strong interior presence."}
+    ];
+}
+
+/* ================= WARRIORS ================= */
+if (team === "warriors") {
+    players = [
+        {name:"Stephen Curry", rating:96, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png", desc:"Best shooter ever."},
+        {name:"Klay Thompson", rating:90, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/202691.png", desc:"Elite 3-point shooter."},
+        {name:"Kevin Durant", rating:97, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/201142.png", desc:"Unstoppable scorer."},
+        {name:"Draymond Green", rating:88, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/203110.png", desc:"Defensive leader."},
+        {name:"Wilt Chamberlain", rating:99, img:"https://cdn.nba.com/headshots/nba/latest/1040x760/76375.png", desc:"One of the most dominant big men ever."}
+    ];
+}
+
+/* ================= DISPLAY ================= */
+playersDiv.innerHTML = ""; // clear first
+
+players.forEach(p => {
+    playersDiv.innerHTML += `
+        <div class="card" onclick="showInfo('${p.name}', '${p.desc}', '${p.rating}', '${p.img}')">
+            <img src="${p.img}" class="player">
+            <h3>${p.name}</h3>
+            <p class="rating">OVR ${p.rating}</p>
+        </div>
+    `;
+});
+
+/* ================= SHOW INFO ================= */
+function showInfo(name, desc, rating, img) {
+    document.getElementById("info").innerHTML = `
+        <img src="${img}" class="big-player">
+        <h2>${name}</h2>
+        <h3>OVR ${rating}</h3>
+        <p>${desc}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= GENERAL ================= */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(to bottom, #0f0f0f, #1a1a1a);
+    color: #fff;
+}
+
+/* ================= NAVBAR ================= */
+.nav {
+    background: #8B0000;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.nav h1 {
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.nav a {
+    color: #fff;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav a:hover {
+    color: #ff4d4d;
+}
+
+/* ================= HERO ================= */
+.hero {
+    height: 90vh;
+    background: url("https://images.unsplash.com/photo-1546519638-68e109acd27d") no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+/* ================= GAME IMAGE ================= */
+.game-image {
+    width: 400px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 25px rgba(255,0,0,0.6);
+    transition: 0.3s;
+}
+
+.game-image:hover {
+    transform: scale(1.05);
+}
+
+/* ================= SECTION ================= */
+.section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+/* ================= FLEX LAYOUT ================= */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+/* ================= TEAMS GRID ================= */
+.teams {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    width: 65%;
+}
+
+/* ================= CARD ================= */
+.card {
+    background: #1f1f1f;
+    padding: 15px;
+    width: 160px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 20px rgba(255,0,0,0.6);
+}
+
+/* ================= TEAM LOGO ================= */
+.logo {
+    width: 80px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.card:hover .logo {
+    transform: scale(1.1);
+}
+
+/* ================= PLAYER IMAGE ================= */
+.player {
+    width: 100px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* ================= BIG PLAYER (SIDE PANEL) ================= */
+.big-player {
+    width: 160px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+/* ================= RATING ================= */
+.rating {
+    color: gold;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+/* ================= INFO BOX ================= */
+.infoBox {
+    width: 280px;
+    background: #1f1f1f;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 15px rgba(255,0,0,0.3);
+}
+
+/* ================= ABOUT PAGE ================= */
+.about-container {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 20px;
+    text-align: center;
+    background: #1f1f1f;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255,0,0,0.3);
+}
+
+.about-container h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about-container p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 15px;
+}
+
+/* ================= SCHEDULE ================= */
+.game {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: #1f1f1f;
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin: 10px auto;
+    width: fit-content;
+    transition: 0.3s;
+}
+
+.game:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px red;
+}
+
+.game img {
+    width: 40px;
+}
+
+.game span {
+    font-weight: bold;
+}
+
+/* ================= VIDEO ================= */
+video {
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255,0,0,0.5);
+}
+
+/* ================= BUTTON ================= */
+button {
+    background: #8B0000;
+    border: none;
+    padding: 10px 20px;
+    margin: 10px;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: red;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .teams {
+        width: 100%;
+    }
+
+    .infoBox {
+        width: 90%;
+    }
+}
